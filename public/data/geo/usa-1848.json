@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Mexican Cession / Westward 1848" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-124.4, 42.0], [-120.0, 42.0], [-120.0, 39.0], [-114.0, 35.0], 
+          [-114.0, 32.5], [-117.1, 32.5], [-124.4, 42.0]
+        ]]
+      }
+    }
+  ]
+}

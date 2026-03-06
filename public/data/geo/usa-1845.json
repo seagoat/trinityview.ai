@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Texas Annexation 1845" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-106.6, 31.7], [-103.0, 32.0], [-100.0, 34.0], [-94.0, 33.5], 
+          [-93.8, 29.7], [-97.4, 27.8], [-106.6, 31.7]
+        ]]
+      }
+    }
+  ]
+}

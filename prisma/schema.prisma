@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model HistoricalEvent {
+  id           String   @id @default(uuid())
+  title        String
+  description  String
+  startYear    Int
+  endYear      Int?
+  locationName String
+  category     String   // Empire, Conflict, Migration, etc.
+  
+  // Relationship: Self-referencing for parent-child events
+  parentId     String?
+  parent       HistoricalEvent?  @relation("SubEvents", fields: [parentId], references: [id])
+  subEvents    HistoricalEvent[] @relation("SubEvents")
+
+  // Relationship: Multiple geographical phases over time
+  phases       GeoPhase[]
+}
+
+model GeoPhase {
+  id           String   @id @default(uuid())
+  year         Int
+  geometryType String   // Point, LineString, Polygon
+  geoJsonUrl   String?  // Path to external GeoJSON file
+  rawGeometry  String?  // Small geometries can stay as JSON strings
+  
+  eventId      String
+  event        HistoricalEvent @relation(fields: [eventId], references: [id])
+}
